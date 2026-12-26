@@ -68,11 +68,13 @@ jobs:
           cache: true
 
       - name: Resolve Flutter dependencies
-        run: flutter pub get
+        run: |
+          flutter precache --ios
+          flutter pub get
 
       - name: Install CocoaPods dependencies
         working-directory: ios
-        run: pod install
+        run: pod install --repo-update
 
       - name: Configure environment variables
         id: env_cfg
