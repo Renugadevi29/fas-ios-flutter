@@ -73,8 +73,12 @@ jobs:
           flutter pub get
 
       - name: Install CocoaPods dependencies
-        working-directory: ios
-        run: pod install --repo-update
+        run: |
+          pwd
+          ls -la
+          ls -la ios
+          find . -name Podfile -type f
+          cd ios && pod install --repo-update
 
       - name: Configure environment variables
         id: env_cfg
